@@ -1,0 +1,18 @@
+# Configuração do experimento de fusão RGB + IR (Experimento 3)
+
+experiment_name: fusion
+modality: fusion
+
+# Estratégia de fusão
+fusion_strategy: concatenation
+
+# Caminhos de saída
+output_dir: outputs/fusion
+model_dir: models/fusion
+feature_dir: data/processed/features/fusion
+log_file: outputs/fusion/training_log.csv
+checkpoint_best: models/fusion/best_classifier.pth
+checkpoint_last: models/fusion/last_checkpoint.pth
+
+# Apenas amostras com ambas as modalidades válidas
+require_both_modalities: true

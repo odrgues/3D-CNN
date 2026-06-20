@@ -1,0 +1,12 @@
+# Configuração do experimento RGB (Experimento 1)
+
+experiment_name: rgb
+modality: rgb
+
+# Caminhos de saída
+output_dir: outputs/rgb
+model_dir: models/rgb
+feature_dir: data/processed/features/rgb
+log_file: outputs/rgb/training_log.csv
+checkpoint_best: models/rgb/best_classifier.pth
+checkpoint_last: models/rgb/last_checkpoint.pth

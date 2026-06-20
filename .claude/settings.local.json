@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(python -m pip install pytest -q)",
+      "Bash(python -m pytest tests/test_video_loading.py -v)"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+# Configuração específica para Google Colab
+# Sobrescreve valores do base.yaml quando executado no Colab
+
+environment: colab
+
+# Diretórios — local temporário e Drive persistente
+local_root: /content/multimodal_driver
+drive_root: /content/drive/MyDrive/multimodal_driver
+
+# Dados no Drive (ajuste conforme onde você salvou no Google Drive)
+data_root: /content/drive/MyDrive
+rgb_dir: kinect_color
+ir_dir: a_column_co_driver
+annotations_dir: activities_3s
+
+# Hardware Colab
+use_cuda: true
+use_amp: true
+pin_memory: true
+num_workers: 2
+persistent_workers: false
+
+# Tamanhos de lote ajustados para GPU do Colab
+feature_extraction_batch_size: 2
+classifier_batch_size: 64
+
+# Persistência e recuperação
+copy_data_to_local_cache: true
+resume_enabled: true
+save_every_n_batches: 100
+checkpoint_every_epoch: true
+sync_after_each_stage: true

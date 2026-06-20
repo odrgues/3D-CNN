@@ -1,0 +1,18 @@
+# Configuração do experimento IR/NIR (Experimento 2)
+
+experiment_name: ir
+modality: ir
+
+# NIR do Drive&Act (a_column_co_driver) já é armazenado em 3 canais
+# Resolução original: 1280x1024, 30 FPS
+# Nenhuma replicação de canal necessária
+ir_input_channels: 3
+ir_replicate_channels: false
+
+# Caminhos de saída
+output_dir: outputs/ir
+model_dir: models/ir
+feature_dir: data/processed/features/ir
+log_file: outputs/ir/training_log.csv
+checkpoint_best: models/ir/best_classifier.pth
+checkpoint_last: models/ir/last_checkpoint.pth
