@@ -88,3 +88,41 @@ def ensure_dir(path: str | Path) -> Path:
 def timestamp_id() -> str:
     """Retorna uma string de identificação baseada no horário atual."""
     return datetime.now().strftime("%Y%m%d_%H%M%S")
+
+
+# Pastas de dados conhecidas — usadas para localizar o caminho relativo
+_DATA_FOLDER_MARKERS = (
+    "kinect_color/",
+    "a_column_co_driver/",
+    "activities_3s/",
+)
+
+
+def remap_video_path(stored_path: str, data_root: str) -> str:
+    """
+    Converte um caminho absoluto gravado em outra máquina para o data_root atual.
+
+    Funciona encontrando a primeira pasta de dados conhecida no caminho armazenado
+    e reconstruindo o caminho a partir dela.
+
+    Exemplo:
+        stored_path = r"c:\\Users\\user\\Desktop\\3D CNN\\kinect_color\\vp1\\file.mp4"
+        data_root   = "/content/drive/Computadores/Meu laptop/3D CNN"
+        → "/content/drive/Computadores/Meu laptop/3D CNN/kinect_color/vp1/file.mp4"
+    """
+    # Caminho já funciona neste ambiente
+    if Path(stored_path).exists():
+        return stored_path
+
+    # Normaliza separadores para busca
+    normalized = stored_path.replace("\\", "/")
+
+    for marker in _DATA_FOLDER_MARKERS:
+        idx = normalized.find(marker)
+        if idx != -1:
+            relative = normalized[idx:]          # ex: "kinect_color/vp1/file.mp4"
+            remapped = str(Path(data_root) / relative)
+            return remapped
+
+    # Não reconhecido — devolve original e deixa o erro aparecer no caller
+    return stored_path
