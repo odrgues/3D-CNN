@@ -20,8 +20,8 @@ pin_memory: true
 num_workers: 2
 persistent_workers: false
 
-# Tamanhos de lote ajustados para GPU do Colab
-feature_extraction_batch_size: 2
+# Tamanhos de lote — A100 (80GB): batch 32 para extração; T4 (16GB): usar 8
+feature_extraction_batch_size: 32
 classifier_batch_size: 64
 
 # Persistência e recuperação

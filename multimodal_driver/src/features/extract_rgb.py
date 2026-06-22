@@ -92,6 +92,8 @@ def run_rgb_extraction(
         batch_tensors: list[torch.Tensor] = []
         batch_rows: list[dict] = []
         n_done = 0
+        n_logged = 0
+        log_interval = max(50, batch_size)  # loga pelo menos a cada batch_size amostras
         t0 = time.time()
 
         for _, row in df.iterrows():
@@ -123,7 +125,8 @@ def run_rgb_extraction(
                 batch_tensors.clear()
                 batch_rows.clear()
 
-                if n_done % 50 == 0:
+                if n_done - n_logged >= log_interval:
+                    n_logged = n_done
                     manifest.save(backup_dir=drive_prog_backup)
                     elapsed = time.time() - t0
                     rate = n_done / elapsed if elapsed > 0 else 0
