@@ -31,6 +31,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--local-root", default=None)
     p.add_argument("--data-root", default=None)
     p.add_argument("--resume", default=None, help="Checkpoint para retomada.")
+    p.add_argument(
+        "--smoke-test",
+        action="store_true",
+        help="Executa smoke test: 3 épocas, patience=2, saída em outputs/smoke_test/.",
+    )
     return p.parse_args()
 
 
@@ -42,6 +47,11 @@ def main() -> None:
         cfg.local_root = args.local_root
     if args.data_root:
         cfg.data_root = args.data_root
+
+    if args.smoke_test:
+        cfg.epochs = 3
+        cfg.early_stopping_patience = 2
+        logger.info("SMOKE TEST ativado — 3 épocas, patience=2")
 
     set_seed(cfg.seed)
     cfg._device = detect_device(cfg)
@@ -72,6 +82,10 @@ def main() -> None:
             logger.error(f"Índice não encontrado: {p}")
             logger.error("Execute a extração de características antes do treinamento.")
             sys.exit(1)
+
+    # Smoke test usa diretório separado para não sobrescrever modelos reais
+    if args.smoke_test:
+        model_dir = local_root / "outputs" / "smoke_test" / args.mode
 
     result = train_classifier(
         cfg=cfg,

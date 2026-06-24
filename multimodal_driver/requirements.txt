@@ -1,0 +1,14 @@
+# Dependências para execução local (PC/servidor)
+# PyTorch: instale ANTES deste arquivo conforme sua versão de CUDA:
+#   CUDA 12.1: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#   CUDA 11.8: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+#   CPU only:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+pandas>=1.5.0
+scikit-learn>=1.2.0
+matplotlib>=3.6.0
+tqdm>=4.64.0
+pyyaml>=6.0
+opencv-python>=4.7.0
+pytest>=7.2.0
+numpy>=1.23.0
