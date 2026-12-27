@@ -1,0 +1,4 @@
+modality,accuracy,precision_macro,recall_macro,f1_macro,precision_weighted,recall_weighted,f1_weighted,num_test_samples
+rgb,0.7952,0.7652,0.7402,0.7512,0.7974,0.7952,0.7946,1875
+ir,0.6747,0.6009,0.6304,0.6069,0.6748,0.6747,0.6685,1875
+fusion,0.8032,0.7648,0.7482,0.7359,0.8037,0.8032,0.7923,1875
